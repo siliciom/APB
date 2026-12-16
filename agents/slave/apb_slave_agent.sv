@@ -29,8 +29,11 @@ class slave_agent extends uvm_agent ;
   function void connect_phase(uvm_phase phase);
     super.connect_phase(phase);
     if(get_is_active()== UVM_ACTIVE)begin
-    sl_drv.seq_item_port.connect(sl_seqr.seq_item_export);
+	       sl_drv.seq_item_port.connect(sl_seqr.seq_item_export);
+	   `uvm_info("slave_agnet","slave_drive is connected to slave_sequence",UVM_LOW);
+
     sl_mon.slave_analysis_port.connect( sl_seqr.mon_req_fifo.analysis_export);
+  `uvm_info("slave_agnet","slave_monitor is connected to slave_sequencer",UVM_LOW);
 
     end
   endfunction

@@ -27,7 +27,9 @@ class slave_driver extends uvm_driver #(apb_seq_item);
     forever begin 
       seq_item_port.get_next_item(seq); 
       `uvm_info("SLAVE_DRIVER", "APB slave transfer sequence started", UVM_LOW) 
-        
+     
+         
+   
       drive();   
       
       `uvm_info("SLAVE_DRIVER", "APB slave transfer sequence done", UVM_LOW);
@@ -51,11 +53,18 @@ class slave_driver extends uvm_driver #(apb_seq_item);
     
     
     @(posedge vif.pclk); 
-    if (vif.pwrite == 1) begin
-      vif.pwdata <= seq.pwdata;
-      mem[vif.paddr] = seq.pwdata;
-      `uvm_info("SLAVE_DRIVER", $sformatf("WRITE MEM -> Addr: %0h, Data: %0h", vif.paddr, seq.pwdata), UVM_LOW);
-    end
+    if (vif.pwrite == 1'b1) begin
+	    if(vif.paddr <31'h32)begin
+		    vif.pwdata <= seq.pwdata ;
+		    mem[vif.paddr] = vif.pwdata;
+		    `uvm_info("SLAVE_DRIVER", $sformatf("WRITE MEM -> Addr: %0h, Data: %0h", vif.paddr, vif.pwdata), UVM_LOW);
+	    end
+	    else begin
+		     `uvm_info("SLAVE_DRIVER", "INVALID WRITE ADDRESS RECEIVED", UVM_LOW);
+	     end
+     end
+
+       
     else begin
       if(mem.exists(vif.paddr)) begin
         vif.prdata <= mem[vif.paddr];
@@ -66,19 +75,19 @@ class slave_driver extends uvm_driver #(apb_seq_item);
       `uvm_info("SLAVE_DRIVER", $sformatf("READ MEM -> Addr: %0h, Returning Data: %0h", vif.paddr, vif.prdata), UVM_LOW);
     end
 
-     if(seq.paddr == 31'd32)begin
+     if(seq.paddr >= 31'h32)begin
 	    vif.pslverr <= 1'b1 ;
-	     `uvm_info("SLAVE_DRIVER", "slave error recived from the slave driver ", UVM_LOW);
+	     `uvm_info("SLAVE_DRIVER", "PSLVERR ASSERTED - INVALID ADDRESS", UVM_LOW);
     end
 
     else begin
-    vif.pslverr <= seq.pslverr; 
+    vif.pslverr <= 1'b0; 
     `uvm_info("SLAVE_DRIVER", $sformatf("slave pslverr = %0d", vif.pslverr), UVM_LOW); 
        end
    
 
-       vif.pready  <= 1'b1 ;
-       vif.wait_state <= seq.wait_state; 
+       vif.pready  = 1'b1 ;
+       vif.wait_state = seq.wait_state; 
     `uvm_info("SLAVE_DRIVER", $sformatf("slave pready = %0d", vif.pready), UVM_LOW);
     @(posedge vif.pclk);
      vif.pready  <= 1'b0; 
@@ -87,3 +96,4 @@ class slave_driver extends uvm_driver #(apb_seq_item);
   endtask 
 
 endclass
+

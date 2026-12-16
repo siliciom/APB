@@ -35,7 +35,6 @@ class slave_monitor extends uvm_monitor;
     forever begin 
       fork
         rx_signal();
-       // tx_signal();
       join
     end
   endtask
@@ -50,11 +49,19 @@ class slave_monitor extends uvm_monitor;
       trans_collected = apb_seq_item::type_id::create("trans_collected");
 
       trans_collected.paddr   = vif.paddr;
-      `uvm_info("SLAVE_MONITOR",$sformatf("paddr = %0d",trans_collected.paddr),UVM_LOW);
+      `uvm_info("SLAVE_MONITOR",$sformatf("paddr = %0h",trans_collected.paddr),UVM_LOW);
       trans_collected.pwrite  = vif.pwrite;
       trans_collected.pwdata = vif.pwdata;
-      `uvm_info("SLAVE_MONITOR",$sformatf("pwdata = %0d",trans_collected.pwdata),UVM_LOW);
+      trans_collected.pprot = vif.pprot;
+      trans_collected.pstrb = vif.pstrb;
+      trans_collected.wait_state = vif.wait_state;
+
+
+
+
+      `uvm_info("SLAVE_MONITOR",$sformatf("pwdata = %0h",trans_collected.pwdata),UVM_LOW);
       slave_analysis_port.write(trans_collected);
+      `uvm_info("SLAVE_MONITOR",$sformatf("send the paddr = %0h to pstrb = %0h pprot = %0h the sequence",trans_collected.paddr, trans_collected.pstrb, trans_collected.pprot),UVM_LOW);
     end
     else if(vif.psel && vif.penable && vif.pready)
         begin 
@@ -63,7 +70,7 @@ class slave_monitor extends uvm_monitor;
         trans_collected.pwdata = vif.pwdata ;  
         trans_collected.prdata = vif.prdata;
         trans_collected.pslverr = vif.pslverr ;
-          `uvm_info("SLAVE_MONITOR",$sformatf("  rx signal transfer of prdata = %0d",trans_collected.prdata),UVM_LOW);
+          `uvm_info("SLAVE_MONITOR",$sformatf("  rx signal transfer of prdata = %0h",trans_collected.prdata),UVM_LOW);
           ap.write(trans_collected);
       end
   endtask
