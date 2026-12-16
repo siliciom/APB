@@ -69,7 +69,9 @@ endtask
 
 task drive(apb_seq_item seq);
   ///// SETUP (we are already just after a clock edge)
- // @(posedge apb_master_vif.pclk);
+ bit reset_abort = 0;
+
+  apb_master_vif.wait_states <= seq.wait_states;
   apb_master_vif.psel    <= 1;
   apb_master_vif.penable <= 0;
   apb_master_vif.paddr   <= seq.paddr;
@@ -83,16 +85,48 @@ task drive(apb_seq_item seq);
   else begin
     apb_master_vif.pstrb  <= 4'b0000;
   end
-
   ///// ACCESS
   @(posedge apb_master_vif.pclk);
-  apb_master_vif.penable <= 1;
-
-  // wait states: sample each edge until pready is exactly 1
-  do begin
-    @(posedge apb_master_vif.pclk);
+  if(apb_master_vif.preset !== 1'b1)begin
+    reset_abort =1;
   end
-  while (apb_master_vif.pready == 1'b0);
+  else begin
+    apb_master_vif.penable <= 1;
+
+    // wait reset 
+    fork
+     // thread 1 
+      begin
+         wait(apb_master_vif.preset !== 1'b1)
+	 reset_abort = 1;
+     end
+    // thread 2 
+     begin
+       // wait states: sample each edge until pready is exactly 1
+       do begin
+         @(posedge apb_master_vif.pclk);
+       end
+       while (apb_master_vif.pready == 1'b0);
+     end
+   join_any
+   disable fork; 
+
+    if(apb_master_vif.preset !== 1'b1)begin
+       reset_abort = 1;
+    end
+
+   end //else 
+
+  if(reset_abort)begin
+   apb_master_vif.psel    <= 0;
+   apb_master_vif.penable <= 0;
+   apb_master_vif.pwrite  <= 0;
+   apb_master_vif.paddr   <= 0;
+   apb_master_vif.pwdata  <= 0;
+   apb_master_vif.pstrb   <= 0;
+   apb_master_vif.pprot   <= 0;
+   return ;
+ end
 
   ///// response
   seq.prdata  = apb_master_vif.prdata;
