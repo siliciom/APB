@@ -1,0 +1,31 @@
+///pprot test////////////////////
+class apb_pprot_test extends apb_base_test;
+  `uvm_component_utils(apb_pprot_test)
+
+  apb_master_prot_sequence  mst_seq_prot;
+
+ function new (string name = "apb_pprot_test", uvm_component parent);
+    super.new (name, parent);
+ endfunction
+ //////////////////////////
+ //call the run_testcase task from base test and assign the sequnece
+ 
+  task run_phase(uvm_phase phase);
+    
+  `uvm_info("Master_pprot_test", "Entered the pprot test sequence", UVM_LOW)
+    phase.raise_objection(this);
+      mst_seq_prot = apb_master_prot_sequence::type_id::create("mst_seq_prot"); // pprot  test start opertion
+     seq= apb_reactive_seq::type_id::create("seq");
+     if(env.agn2.get_is_active() == UVM_ACTIVE) begin
+       fork
+         seq.start(env.agn2.sl_seqr);
+       join_none
+     end
+    
+     mst_seq_prot.start(env.mst_agent.mst_seqr); // start the seq
+    phase.drop_objection(this);
+   `uvm_info("Master_pprot_test", "COMPLETED the pprot test sequence", UVM_LOW)
+ endtask
+
+endclass
+
