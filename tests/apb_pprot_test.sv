@@ -16,9 +16,9 @@ class apb_pprot_test extends apb_base_test;
     phase.raise_objection(this);
       mst_seq_prot = apb_master_prot_sequence::type_id::create("mst_seq_prot"); // pprot  test start opertion
      seq= apb_reactive_seq::type_id::create("seq");
-     if(env.agn2.get_is_active() == UVM_ACTIVE) begin
+     if(env.slv_agent.get_is_active() == UVM_ACTIVE) begin
        fork
-         seq.start(env.agn2.sl_seqr);
+         seq.start(env.slv_agent.sl_seqr);
        join_none
      end
     

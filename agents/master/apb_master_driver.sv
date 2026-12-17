@@ -71,7 +71,7 @@ task drive(apb_seq_item seq);
   ///// SETUP (we are already just after a clock edge)
  bit reset_abort = 0;
 
-  apb_master_vif.wait_states <= seq.wait_states;
+  
   apb_master_vif.psel    <= 1;
   apb_master_vif.penable <= 0;
   apb_master_vif.paddr   <= seq.paddr;

@@ -8,7 +8,7 @@ set test_list {
     apb_write_write_read_read_test
     apb_write_error_test
     apb_read_error_test
-    apb_write_read_error_test
+    apb_write_read_error
     apb_mid_reset_test 
    }
 
@@ -83,7 +83,7 @@ foreach m $mode {
  vlib work
  vmap work work
 
- vlog -work work -cover bsectf +fcover -sv -incr -mfcu $define_arg +incdir+dut dut/apb4_slave_dut.sv
+# vlog -work work -cover bsectf +fcover -sv -incr -mfcu $define_arg +incdir+dut dut/apb4_slave_dut.sv
  vlog -work work -cover bsectf +fcover -sv -incr -mfcu $define_arg +incdir+. apb_all.sv
 
 foreach testname $test_list {
@@ -104,7 +104,7 @@ foreach testname $test_list {
            +UVM_TESTNAME=$testname \
            +UVM_VERBOSITY=UVM_MEDIUM \
            +MASTER=ACTIVE \
-           +SLAVE=PASSIVE \
+           +SLAVE=ACTIVE \
            -sv_seed random \
            -l $log_file \
            -do " coverage save -onexit $ucdb_file; run -all; quit -f"

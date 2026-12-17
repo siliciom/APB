@@ -22,7 +22,7 @@ import apb_pkg::*;
     `endif
   //////////// 
 
-   apb4_slave_dut #(.WAIT_CYCLES(WAIT)) dut (
+  /* apb4_slave_dut #(.WAIT_CYCLES(WAIT)) dut (
   .pclk    (mst_intf.pclk),
   .presetn (mst_intf.preset),
   .psel    (mst_intf.psel),
@@ -34,7 +34,7 @@ import apb_pkg::*;
   .pprot   (mst_intf.pprot),
   .pready  (mst_intf.pready),
   .prdata  (mst_intf.prdata),
-  .pslverr (mst_intf.pslverr) );   
+  .pslverr (mst_intf.pslverr) );   */
 
 
 
@@ -42,13 +42,15 @@ import apb_pkg::*;
       // interface set to the driver to send the vlaue 
       uvm_config_db#(virtual apb_interface)::set(null,"*", "apb_master",mst_intf); 
 
+      uvm_config_db#(int)::set(null,"*","WAIT_STATES",WAIT);
+
     //function call fron the coverage to the agent passive or active 
      set_agent_modes();
   end
   
   initial begin
 	  // run the test 
-         run_test(); 
+         run_test(" "); 
   end
 
 endmodule

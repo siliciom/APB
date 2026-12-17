@@ -8,6 +8,7 @@ class slave_driver extends uvm_driver #(apb_seq_item);
   apb_seq_item seq; 
 
   bit [31:0] mem[bit [31:0]];
+  int wait_cnt;
   
   function new(string name = "slave_driver", uvm_component parent = null); 
     super.new(name, parent); 
@@ -15,9 +16,15 @@ class slave_driver extends uvm_driver #(apb_seq_item);
 
   function void build_phase(uvm_phase phase); 
     super.build_phase(phase); 
-    if (!uvm_config_db#(virtual apb_interface)::get(this, "", "vif", vif)) begin 
+    if (!uvm_config_db#(virtual apb_interface)::get(this, "", "apb_master", vif)) begin 
+      `uvm_fatal("SLAVE_DRV", "Virtual interface 'vif' not found in uvm_config_db") 
+    end
+    // get the wait count 
+    if (!uvm_config_db#(int)::get(this, "", "WAIT_STATES", wait_cnt)) begin 
       `uvm_fatal("SLAVE_DRV", "Virtual interface 'vif' not found in uvm_config_db") 
     end 
+
+     
   endfunction 
 
   task run_phase(uvm_phase phase); 
@@ -44,9 +51,9 @@ class slave_driver extends uvm_driver #(apb_seq_item);
 
      vif.pready  <= 1'b0; 
      vif.pslverr <= 1'b0;
-    vif.wait_state <= 1'b0 ; 
+    vif.wait_states <= 1'b0 ; 
     
-    repeat(seq.wait_state)begin
+    repeat(wait_cnt)begin
       @(posedge vif.pclk); 
     vif.pready <= 0 ;
     end
@@ -87,8 +94,8 @@ class slave_driver extends uvm_driver #(apb_seq_item);
    
 
        vif.pready  = 1'b1 ;
-       vif.wait_state = seq.wait_state; 
-    `uvm_info("SLAVE_DRIVER", $sformatf("slave pready = %0d", vif.pready), UVM_LOW);
+       vif.wait_states = wait_cnt; 
+    `uvm_info("SLAVE_DRIVER", $sformatf("slave pready = %0d wait_states = %0d", vif.pready,vif.wait_states), UVM_LOW);
     @(posedge vif.pclk);
      vif.pready  <= 1'b0; 
      vif.pslverr <= 1'b0; 

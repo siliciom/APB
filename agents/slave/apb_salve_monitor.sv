@@ -20,7 +20,7 @@ class slave_monitor extends uvm_monitor;
 
   function void build_phase(uvm_phase phase);
     super.build_phase(phase);
-    if (!uvm_config_db#(virtual apb_interface)::get(this, "", "vif", vif)) begin
+    if (!uvm_config_db#(virtual apb_interface)::get(this, "", "apb_master", vif)) begin
       `uvm_fatal("SLAVE_MON", "Virtual interface 'vif' not found in tx of uvm_config_db")
     end
 //     if (!uvm_config_db#(virtual apb_interface)::get(this, "", "vif", rx)) begin
@@ -54,7 +54,7 @@ class slave_monitor extends uvm_monitor;
       trans_collected.pwdata = vif.pwdata;
       trans_collected.pprot = vif.pprot;
       trans_collected.pstrb = vif.pstrb;
-      trans_collected.wait_state = vif.wait_state;
+      trans_collected.wait_states = vif.wait_states;
 
 
 

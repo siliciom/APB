@@ -4,7 +4,7 @@ class apb_seq_item extends uvm_sequence_item;
  rand bit pwrite;
  rand bit [`DATA_WIDTH-1:0] pwdata;
  rand bit [2:0] pprot;
-  bit [7:0]  wait_states;
+ int  wait_states;
   
  rand bit [(`DATA_WIDTH/8)-1:0]pstrb ;
   

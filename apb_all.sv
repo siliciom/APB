@@ -37,14 +37,14 @@ import uvm_pkg::*;
 `include "agents/master/apb_master_agent.sv"
 
 // salve sequencer 
-`include "agents/slave/slave_sequencer.sv"
+`include "agents/slave/apb_slave_sequencer.sv"
 // slave sequence 
 `include "sequences/slave/apb_slave_sequence.sv"
 
 // slave driver 
 `include "agents/slave/apb_slave_driver.sv"
 // slave monitor
-`include "agents/slave/apb_slave_monitor.sv"
+`include "agents/slave/apb_salve_monitor.sv"
 // slave agent 
 `include "agents/slave/apb_slave_agent.sv"
 
@@ -55,19 +55,19 @@ import uvm_pkg::*;
 // enviorment
 `include "env/apb_enviorment.sv"
 // test file 
-`include "test/apb_base_test.sv"
+`include "tests/apb_base_test.sv"
 /// test case files /////////
-`include "test/apb_write_test.sv"
-`include "test/apb_read_test.sv"
-`include "test/apb_write_read_test.sv"
-`include "test/apb_write_write_read_read_test.sv"
-`include "test/apb_strobe_test.sv"
-`include "test/apb_pprot_test.sv"
-`include "test/apb_mid_reset_test.sv"
+`include "tests/apb_write_test.sv"
+`include "tests/apb_read_test.sv"
+`include "tests/apb_write_read_test.sv"
+`include "tests/apb_master_wr_wr_re_re_test.sv"
+`include "tests/apb_strobe_test.sv"
+`include "tests/apb_pprot_test.sv"
+`include "tests/apb_mid_reset_test.sv"
 /// error test case ///
-`include "test/apb_write_error_test.sv"
-`include "test/apb_read_error_test.sv"
-`include "test/apb_write_read_error_test.sv"
+`include "tests/apb_write_error_test.sv"
+`include "tests/apb_read_error_test.sv"
+`include "tests/apb_write_read_error_test.sv"
 
 
 

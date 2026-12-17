@@ -1,15 +1,10 @@
-class apb_master_wr_wr_re_re extends apb_base_test;
-
-     apb_master_wr_wr_re_re_sequence mst_seq_w_w_r_r; ;
-
-
-
-
-
- `uvm_component_utils(apb_master_wr_wr_re_re)
+class apb_write_write_read_read_test extends apb_base_test;
+	
+  apb_master_wr_wr_re_re_sequence mst_seq_w_w_r_r; 
+ `uvm_component_utils(apb_write_write_read_read_test)
 
   
-function new(string name="apb_master_wr_wr_re_re",uvm_component parent = null);
+function new(string name="apb_write_write_read_read_test",uvm_component parent = null);
     super.new(name,parent);
     endfunction
 
@@ -22,9 +17,9 @@ function new(string name="apb_master_wr_wr_re_re",uvm_component parent = null);
  mst_seq_w_w_r_r = apb_master_wr_wr_re_re_sequence::type_id::create("mst_seq_w_w_r_r"); // multiple write and read opertion
 
   seq= apb_reactive_seq::type_id::create("seq");
-    if(env.agn2.get_is_active() == UVM_ACTIVE) begin
+    if(env.slv_agent.get_is_active() == UVM_ACTIVE) begin
       fork
-       seq.start(env.agn2.sl_seqr);
+       seq.start(env.slv_agent.sl_seqr);
      join_none
    end
     mst_seq_w_w_r_r.no_repeat = 20;

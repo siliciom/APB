@@ -17,9 +17,9 @@ class apb_mid_reset_test extends apb_base_test;
      phase.raise_objection(this);
       mst_seq_w_rst = apb_master_reset_sequence::type_id::create("mst_seq_w_rst"); // multiple write and read opertion
      seq= apb_reactive_seq::type_id::create("seq");
-     if(env.agn2.get_is_active() == UVM_ACTIVE) begin
+     if(env.slv_agent.get_is_active() == UVM_ACTIVE) begin
        fork
-         seq.start(env.agn2.sl_seqr);
+         seq.start(env.slv_agent.sl_seqr);
        join_none
      end
     
