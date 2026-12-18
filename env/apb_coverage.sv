@@ -44,16 +44,15 @@ class apb_coverage extends uvm_component;
 							         4'b1101, 4'b1110}; // 5, 6,7,9,11,13,14 
                                                }
 
-    apb_pprot_tx : coverpoint tx_item.pprot { bins normal_secure_data  = {3'b000};
-                                              bins normal_secure_instr = {3'b001};
-					      bins normal_non_secure_data  = {3'b010};
-                                              bins normal_non_secure_instr = {3'b011};
-					      bins priviledge_secure_data = {3'b100};
-					      bins priviledge_secure_instr = {3'b101};
-					      bins priviledge_non_secure_data = {3'b110};
-					      bins priviledge_non_secure_instr = {3'b111};
+    apb_pprot_tx : coverpoint tx_item.pprot { bins data_secure_normal          = {3'b000};
+                                              bins data_secure_privliged       = {3'b001};
+					      bins data_non_secure_normal      = {3'b010};
+                                              bins data_non_secure_privliged   = {3'b011};
+					      bins instr_secure_normal         = {3'b100};
+					      bins instr_secure_privliged      = {3'b101};
+					      bins instr_non_secure_normal     = {3'b110};
+					      bins instr_non_secure_privliged  = {3'b111};
                                              }
-
 
     pwriteXpaddr : cross apb_pwrite_tx, apb_paddr_tx;
     paddrXpwdata : cross apb_paddr_tx, apb_pwdata_tx;
