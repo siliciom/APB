@@ -29,14 +29,14 @@ interface apb_interface ( input bit clk, rst);
 	 !$isunknown(preset);
  endproperty
   assert property(preset_check)
-    else $error("apb preset check error");
+    else $fatal(1,"APB ERROR:  preset is unknown ");
 
   property psel_check;
 	 @(posedge pclk)
 	  !$isunknown(psel);
  endproperty
   assert property(psel_check)
-    else $error("apb psel check error");
+    else $fatal(1,"APB ERROR:  psel_check is unknown ");
 
  property idle_check;
 	 @(posedge pclk)
@@ -45,7 +45,7 @@ interface apb_interface ( input bit clk, rst);
  endproperty
 
  assert property(idle_check)
-    else $error("apb idle phase not followed");
+    else $fatal(1,"APB ERROR:  idel_check is unknown ");
 
 
  property setup_to_access;
@@ -55,7 +55,7 @@ interface apb_interface ( input bit clk, rst);
   endproperty
 
   assert property(setup_to_access)
-    else $error("APB setup not followed by access");
+    else $fatal(1,"APB ERROR:  setup_to_access is unknown ");
 
  property addr_stable;
     @(posedge pclk)
@@ -65,7 +65,8 @@ interface apb_interface ( input bit clk, rst);
   endproperty
 
   assert property(addr_stable)
-    else $error("PADDR changed during wait state");
+    else $fatal(1,"APB ERROR:  addr_stable is unknown ");
+
 
   // Write data stability
   property wdata_stable;
@@ -76,7 +77,7 @@ interface apb_interface ( input bit clk, rst);
   endproperty
 
   assert property(wdata_stable)
-    else $error("PWDATA changed during wait state");
+    else $fatal(1,"APB ERROR:  wdata_stable is unknown ");
 
 
 endinterface
