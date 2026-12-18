@@ -33,7 +33,7 @@ task run_phase(uvm_phase phase);
   // wait for reset release (once)
  
   if (apb_master_vif.preset !== 1'b1)begin
-     @(posedge apb_master_vif.clk);
+     @(posedge apb_master_vif.pclk);
       apb_master_vif.psel    <= 0;
       apb_master_vif.penable <= 0;
       apb_master_vif.pwrite  <= 0;

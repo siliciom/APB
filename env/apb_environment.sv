@@ -1,12 +1,12 @@
-class apb_enviorment extends uvm_env;
-  `uvm_component_utils(apb_enviorment)
+class apb_enviornment extends uvm_env;
+  `uvm_component_utils(apb_enviornment)
   
   apb_master_agent mst_agent;
   slave_agent slv_agent;
   apb_scoreboard scb;
   apb_coverage cg;
   
-  function new(string name = "apb_enviorment", uvm_component parent);
+  function new(string name = "apb_enviornment", uvm_component parent);
     super.new(name, parent);
   endfunction
   

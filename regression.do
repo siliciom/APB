@@ -82,8 +82,8 @@ foreach m $mode {
  if {[file exists work]} { vdel -lib work -all }
  vlib work
  vmap work work
-
-# vlog -work work -cover bsectf +fcover -sv -incr -mfcu $define_arg +incdir+dut dut/apb4_slave_dut.sv
+# dut and the all files included 
+ vlog -work work -cover bsectf +fcover -sv -incr -mfcu $define_arg +incdir+dut dut/apb4_slave_dut.sv
  vlog -work work -cover bsectf +fcover -sv -incr -mfcu $define_arg +incdir+. apb_all.sv
 
 foreach testname $test_list {
@@ -104,7 +104,7 @@ foreach testname $test_list {
            +UVM_TESTNAME=$testname \
            +UVM_VERBOSITY=UVM_MEDIUM \
            +MASTER=ACTIVE \
-           +SLAVE=ACTIVE \
+           +SLAVE=PASSIVE \
            -sv_seed random \
            -l $log_file \
            -do " coverage save -onexit $ucdb_file; run -all; quit -f"

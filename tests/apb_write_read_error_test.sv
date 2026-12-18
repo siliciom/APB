@@ -15,8 +15,9 @@ function new(string name="apb_write_read_error",uvm_component parent = null);
     
     `uvm_info("apb_write_read_error","Entered_write_read_error_test ",UVM_LOW);
     phase.raise_objection(this);
-  seq_wr_e = apb_write_read_error_sequence::type_id::create("seq_wr_e");
- seq= apb_reactive_seq::type_id::create("seq");
+   seq= apb_reactive_seq::type_id::create("seq");
+   seq_wr_e = apb_write_read_error_sequence::type_id::create("seq_wr_e");
+
     if(env.slv_agent.get_is_active() == UVM_ACTIVE) begin
       fork
        seq.start(env.slv_agent.sl_seqr);
@@ -25,6 +26,7 @@ function new(string name="apb_write_read_error",uvm_component parent = null);
 
 
  seq_wr_e.start(env.mst_agent.mst_seqr);
+
     phase.drop_objection(this);
      `uvm_info("apb_write_read_error","completed_write_read_error_test ",UVM_LOW);
 

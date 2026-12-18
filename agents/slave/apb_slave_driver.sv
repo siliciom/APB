@@ -57,8 +57,7 @@ class slave_driver extends uvm_driver #(apb_seq_item);
       @(posedge vif.pclk); 
     vif.pready <= 0 ;
     end
-    
-    
+ 
     @(posedge vif.pclk); 
     if (vif.pwrite == 1'b1) begin
 	    if(vif.paddr <31'h32)begin
@@ -69,9 +68,7 @@ class slave_driver extends uvm_driver #(apb_seq_item);
 	    else begin
 		     `uvm_info("SLAVE_DRIVER", "INVALID WRITE ADDRESS RECEIVED", UVM_LOW);
 	     end
-     end
-
-       
+     end    
     else begin
       if(mem.exists(vif.paddr)) begin
         vif.prdata <= mem[vif.paddr];
@@ -81,8 +78,7 @@ class slave_driver extends uvm_driver #(apb_seq_item);
       end
       `uvm_info("SLAVE_DRIVER", $sformatf("READ MEM -> Addr: %0h, Returning Data: %0h", vif.paddr, vif.prdata), UVM_LOW);
     end
-
-     if(seq.paddr >= 31'h32)begin
+    if(seq.paddr >= 31'h32)begin
 	    vif.pslverr <= 1'b1 ;
 	     `uvm_info("SLAVE_DRIVER", "PSLVERR ASSERTED - INVALID ADDRESS", UVM_LOW);
     end
@@ -91,12 +87,11 @@ class slave_driver extends uvm_driver #(apb_seq_item);
     vif.pslverr <= 1'b0; 
     `uvm_info("SLAVE_DRIVER", $sformatf("slave pslverr = %0d", vif.pslverr), UVM_LOW); 
        end
-   
-
-       vif.pready  = 1'b1 ;
-       vif.wait_states = wait_cnt; 
+    vif.pready  <= 1'b1 ;
+    vif.wait_states <= wait_cnt; 
     `uvm_info("SLAVE_DRIVER", $sformatf("slave pready = %0d wait_states = %0d", vif.pready,vif.wait_states), UVM_LOW);
     @(posedge vif.pclk);
+    @(negedge vif.pclk);
      vif.pready  <= 1'b0; 
      vif.pslverr <= 1'b0; 
           

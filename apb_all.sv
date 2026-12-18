@@ -44,7 +44,7 @@ import uvm_pkg::*;
 // slave driver 
 `include "agents/slave/apb_slave_driver.sv"
 // slave monitor
-`include "agents/slave/apb_salve_monitor.sv"
+`include "agents/slave/apb_slave_monitor.sv"
 // slave agent 
 `include "agents/slave/apb_slave_agent.sv"
 
@@ -53,7 +53,7 @@ import uvm_pkg::*;
 // coverage 
 `include "env/apb_coverage.sv"
 // enviorment
-`include "env/apb_enviorment.sv"
+`include "env/apb_enviornment.sv"
 // test file 
 `include "tests/apb_base_test.sv"
 /// test case files /////////

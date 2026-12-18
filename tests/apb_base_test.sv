@@ -1,6 +1,6 @@
 class apb_base_test extends uvm_test;
 
-	apb_enviorment  env ;
+	apb_enviornment  env ;
 	
        	`uvm_component_utils(apb_base_test)
 

@@ -24,31 +24,33 @@ class apb_master_monitor extends uvm_monitor;
 //////////////////////////////////
 //////// run_phase //////////////////
 task run_phase(uvm_phase phase);
+     `uvm_info(get_name, $sformatf("start the master monitior"), UVM_MEDIUM)
      drive();
+     `uvm_info(get_name, $sformatf("END the master monitior"), UVM_MEDIUM)
 endtask
 ///////
 task drive();  
 	forever begin
 		@(negedge apb_master_vif.pclk);
-		//`uvm_info(get_name, $sformatf(" MASTER MONITOR rx SATRT psel=%0b penable=%0b pwrite=%0b paddr=0x%0h pwdata=0x%0h pstrb=%04b | pready=%0b prdata=0x%0h pslverr=%0b",apb_master_rx.psel, apb_master_rx.penable, apb_master_rx.pwrite, apb_master_rx.paddr, apb_master_rx.pwdata, apb_master_rx.pstrb, apb_master_rx.pready, apb_master_rx.prdata, apb_master_rx.pslverr), UVM_MEDIUM)
+		//`uvm_info(get_name, $sformatf(" MASTER MONITOR  SATRT psel=%0b penable=%0b pwrite=%0b paddr=0x%0h pwdata=0x%0h pstrb=%04b | pready=%0b prdata=0x%0h pslverr=%0b",apb_master_vif.psel, apb_master_vif.penable, apb_master_vif.pwrite, apb_master_vif.paddr, apb_master_vif.pwdata, apb_master_vif.pstrb, apb_master_vif.pready, apb_master_vif.prdata, apb_master_vif.pslverr), UVM_LOW)
+
                  mon_item = apb_seq_item::type_id::create("mon_item");   // new item every transfer
 
 		// 2) phase detection prints
 		if (apb_master_vif.psel && !apb_master_vif.penable) begin
 			// `uvm_info(get_name, $sformatf("SETUP  seen @%0t paddr=0x%0h", $time, apb_master_tx.paddr), UVM_MEDIUM)
-			//// 
 		end
+
 		if (apb_master_vif.psel && apb_master_vif.penable && !apb_master_vif.pready) begin
 			//`uvm_info(get_name, $sformatf("WAIT   seen @%0t (pready=0)", $time), UVM_MEDIUM)
 		end
 		// 3) collect only in access phase with pready=1
-
-		if ( (apb_master_vif.preset === 1'b1) && (apb_master_vif.psel && apb_master_vif.penable && apb_master_vif.pready)) begin
+		if ((apb_master_vif.preset === 1'b1) && (apb_master_vif.psel && apb_master_vif.penable && apb_master_vif.pready))begin
 			mon_item.paddr   = apb_master_vif.paddr;
 			mon_item.pwrite  = apb_master_vif.pwrite;
 			mon_item.pslverr = apb_master_vif.pslverr;
 			mon_item.pprot   = apb_master_vif.pprot;
-
+			mon_item.pready  = apb_master_vif.pready;
 
 			if (apb_master_vif.pwrite) begin
 				mon_item.pwdata = apb_master_vif.pwdata;

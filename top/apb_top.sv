@@ -22,7 +22,7 @@ import apb_pkg::*;
     `endif
   //////////// 
 
-  /* apb4_slave_dut #(.WAIT_CYCLES(WAIT)) dut (
+   apb4_slave_dut #(.WAIT_CYCLES(WAIT)) dut (
   .pclk    (mst_intf.pclk),
   .presetn (mst_intf.preset),
   .psel    (mst_intf.psel),
@@ -34,7 +34,7 @@ import apb_pkg::*;
   .pprot   (mst_intf.pprot),
   .pready  (mst_intf.pready),
   .prdata  (mst_intf.prdata),
-  .pslverr (mst_intf.pslverr) );   */
+  .pslverr (mst_intf.pslverr) );   
 
 
 

@@ -64,12 +64,14 @@ class slave_monitor extends uvm_monitor;
       `uvm_info("SLAVE_MONITOR",$sformatf("send the paddr = %0h to pstrb = %0h pprot = %0h the sequence",trans_collected.paddr, trans_collected.pstrb, trans_collected.pprot),UVM_LOW);
     end
     else if(vif.psel && vif.penable && vif.pready)
-        begin 
+        begin
+
         trans_collected.paddr = vif.paddr;
         trans_collected.pwrite = vif.pwrite ;
         trans_collected.pwdata = vif.pwdata ;  
         trans_collected.prdata = vif.prdata;
-        trans_collected.pslverr = vif.pslverr ;
+        trans_collected.pslverr = vif.pslverr;
+	trans_collected.pready = vif.pready;
           `uvm_info("SLAVE_MONITOR",$sformatf("  rx signal transfer of prdata = %0h",trans_collected.prdata),UVM_LOW);
           ap.write(trans_collected);
       end
