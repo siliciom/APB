@@ -53,7 +53,7 @@ import uvm_pkg::*;
 // coverage 
 `include "env/apb_coverage.sv"
 // enviorment
-`include "env/apb_enviornment.sv"
+`include "env/apb_environment.sv"
 // test file 
 `include "tests/apb_base_test.sv"
 /// test case files /////////
